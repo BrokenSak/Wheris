@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Wheris</title>
+</head>
+<body>
+<div id="app">
+    <nav id="tabbar">
+        <button class="tab active" data-view="search" data-i18n="tab.search">Ricerca</button>
+        <button class="tab" data-view="easylogin" data-i18n="tab.easylogin">Easy Login</button>
+        <button class="tab" data-view="settings" data-i18n="tab.settings">Configurazione</button>
+    </nav>
+
+    <!-- Avviso password rifiutata -->
+    <div id="auth-banner" class="hidden" role="alert">
+        <span id="auth-text"></span>
+        <button id="auth-fix" class="btn-primary" data-i18n="auth.fix">Aggiorna password</button>
+    </div>
+
+    <!-- Avviso nuova versione -->
+    <div id="update-banner" class="hidden" role="status">
+        <span id="update-text"></span>
+        <button id="update-download" class="btn-primary" data-i18n="upd.now">Aggiorna ora</button>
+        <button id="update-notes" class="btn-secondary" data-i18n="upd.notes">Novità</button>
+        <button id="update-close" class="update-close" data-i18n-title="upd.hide" title="Nascondi">×</button>
+    </div>
+
+    <!-- ═══ Tab Ricerca ═══ -->
+    <section id="view-search" class="view active">
+        <div class="search-bar">
+            <input id="search-input" type="text" data-i18n-placeholder="search.placeholder" autocomplete="off"/>
+            <button id="search-btn" class="btn-primary" data-i18n="search.button">Cerca</button>
+        </div>
+        <div id="search-warning" class="hidden" data-i18n="search.warning"></div>
+        <div class="inventory-row">
+            <span id="inventory-status" class="hint" aria-live="polite" data-i18n="inv.preparing"></span>
+            <button id="refresh-btn" class="refresh-btn" data-i18n-title="inv.refreshTitle">
+                <span class="refresh-icon">↻</span> <span data-i18n="inv.refresh">Aggiorna ora</span>
+            </button>
+        </div>
+        <div id="progress-wrap" class="hidden">
+            <div id="progress-bar"></div>
+            <span id="progress-label"></span>
+        </div>
+        <div class="table-wrap">
+            <table id="results">
+                <thead><tr id="results-head"></tr></thead>
+                <tbody id="results-body"></tbody>
+            </table>
+            <div id="empty-state" data-i18n-html="search.empty"></div>
+        </div>
+    </section>
+
+    <!-- ═══ Tab Easy Login ═══ -->
+    <section id="view-easylogin" class="view">
+        <div class="settings-section">
+            <div class="section-header">
+                <h2>Easy Login</h2>
+            </div>
+            <p class="hint" data-i18n="el.hint"></p>
+            <div class="el-wrap">
+                <table id="el-table" class="el-table">
+                    <thead><tr>
+                        <th data-i18n="el.colUser"></th>
+                        <th data-i18n="el.colUserKey"></th>
+                        <th data-i18n="el.colPassKey"></th>
+                        <th data-i18n-title="el.colLoginTitle"><span data-i18n="el.colLogin"></span>
+                            <span class="th-hint">⇥ ↵</span></th>
+                    </tr></thead>
+                    <tbody id="el-body"></tbody>
+                </table>
+                <div id="el-empty" class="hint" data-i18n-html="el.empty"></div>
+            </div>
+        </div>
+        <div id="el-status" class="save-status" aria-live="polite"></div>
+    </section>
+
+    <!-- ═══ Tab Configurazione ═══ -->
+    <section id="view-settings" class="view">
+        <div class="settings-section">
+            <div class="section-header">
+                <h2 data-i18n="set.users"></h2>
+                <div class="section-actions">
+                    <button id="user-add" class="btn-primary" data-i18n="btn.add"></button>
+                    <button id="user-remove" class="btn-secondary" data-i18n="btn.remove"></button>
+                    <button id="user-edit" class="btn-secondary" data-i18n="btn.edit"></button>
+                </div>
+            </div>
+            <ul id="user-list" class="item-list"></ul>
+        </div>
+        <div class="settings-section">
+            <div class="section-header">
+                <h2 data-i18n="set.endpoints"></h2>
+                <div class="section-actions">
+                    <button id="vc-add" class="btn-primary" data-i18n="btn.add"></button>
+                    <button id="vc-remove" class="btn-secondary" data-i18n="btn.remove"></button>
+                    <button id="vc-edit" class="btn-secondary" data-i18n="btn.edit"></button>
+                    <button id="vc-import" class="btn-secondary" data-i18n="btn.import"></button>
+                </div>
+            </div>
+            <ul id="vc-list" class="item-list"></ul>
+        </div>
+        <div class="settings-footer">
+            <label class="check-row" data-i18n-title="auto.startTitle">
+                <input type="checkbox" id="autostart"/> <span data-i18n="auto.start"></span>
+            </label>
+            <label class="check-row" id="autostart-admin-row" data-i18n-title="auto.adminTitle">
+                <input type="checkbox" id="autostart-admin"/> <span data-i18n="auto.admin"></span>
+            </label>
+            <label class="check-row" data-i18n-title="upd.checkTitle">
+                <input type="checkbox" id="check-updates"/> <span data-i18n="upd.check"></span>
+            </label>
+            <label class="lang-row"><span data-i18n="lang.label"></span>
+                <select id="lang-select">
+                    <option value="it">Italiano</option>
+                    <option value="en">English</option>
+                </select>
+            </label>
+            <div id="save-status" class="save-status" aria-live="polite"></div>
+        </div>
+        <div class="hint" data-i18n="set.trayHint"></div>
+    </section>
+
+    <!-- Credito dell'autore: per la licenza deve restare visibile, con il link LinkedIn -->
+    <footer id="credits">
+        <span><span data-i18n="credits.by">Sviluppato da</span> <b>Alessio Sacconi</b> <span id="app-version"></span></span>
+        <button id="linkedin-btn" title="LinkedIn - Alessio Sacconi">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0z"/>
+            </svg>
+        </button>
+    </footer>
+
+    <!-- Popup filtro colonna -->
+    <div id="filter-menu" class="hidden">
+        <input id="filter-text" type="text" data-i18n-placeholder="filter.placeholder"/>
+        <label class="check-row"><input type="checkbox" id="filter-all" checked/> <span data-i18n="filter.all"></span></label>
+        <div id="filter-options"></div>
+        <div class="filter-buttons">
+            <button id="filter-reset" class="btn-secondary" data-i18n="filter.reset"></button>
+            <button id="filter-apply" class="btn-primary" data-i18n="filter.apply"></button>
+        </div>
+    </div>
+
+    <!-- Modale generica -->
+    <div id="modal-backdrop" class="hidden">
+        <div id="modal">
+            <h3 id="modal-title"></h3>
+            <div id="modal-body"></div>
+            <div class="modal-buttons">
+                <button id="modal-cancel" class="btn-secondary" data-i18n="modal.cancel"></button>
+                <button id="modal-ok" class="btn-primary" data-i18n="modal.ok"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>
