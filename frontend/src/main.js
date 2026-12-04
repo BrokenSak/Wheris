@@ -5,7 +5,7 @@ import {
     ApplyEasyLogins, SuspendHotkeys, HasPassword, GetAutostart, SetAutostart,
     CheckForUpdates, GetUpdateInfo, GetVersion, OpenURL, OpenSourceURL, RefreshInventory,
     LogFrontendError, InstallUpdate, GetStartupNotice, GetPasswordProblems
-    , SetLanguage
+    , SetLanguage, ExportCSV
 } from '../wailsjs/go/main/App';
 import { EventsOn } from '../wailsjs/runtime/runtime';
 import { t, setLang, getLang, applyStatic } from './i18n.js';
@@ -249,6 +249,22 @@ function renderTable() {
     });
     tbody.appendChild(frag);
 }
+
+/* ═══ Esportazione CSV ═══ */
+// esporta le righe come sono a video (filtri e ordinamento compresi); i
+// valori in GB vanno senza unità, che passa nell'intestazione
+$('#export-btn').addEventListener('click', async () => {
+    const rows = sortedRows(filteredRows());
+    if (!rows.length) { await notify('CSV', t('csv.none')); return; }
+    const headers = COLUMNS.map(c => t(c.label) + (GB_KEYS.has(c.key) ? ' (GB)' : ''));
+    const values = rows.map(r => COLUMNS.map(c => String(r[c.key] ?? '-')));
+    try {
+        const path = await ExportCSV(headers, values);
+        if (path) await notify(t('csv.doneTitle'), t('csv.done', { n: rows.length, file: path }));
+    } catch (e) {
+        await notify(t('title.error'), String(e));
+    }
+});
 
 /* ═══ Filtro colonna ═══ */
 let filterKey = null;

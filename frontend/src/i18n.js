@@ -21,6 +21,11 @@ const dict = {
         'inv.updatedAt': 'Inventario aggiornato alle {time}',
         'inv.staleRefreshing': 'Dati delle {time} · aggiornamento in corso...',
         'inv.downloading': 'Scaricamento inventario dalle sorgenti...',
+        'csv.export': 'Esporta CSV',
+        'csv.title': 'Salva in un file CSV le righe visualizzate, con filtri e ordinamento',
+        'csv.none': 'Nessun risultato da esportare: fai prima una ricerca.',
+        'csv.doneTitle': 'Esportazione completata',
+        'csv.done': 'Esportate {n} righe in:\n{file}',
 
         'col.name': 'Nome', 'col.ip': 'IP', 'col.source': 'Sorgente', 'col.cluster': 'Cluster',
         'col.host': 'Host', 'col.state': 'Stato', 'col.os': 'Sistema operativo', 'col.cpu': 'vCPU',
@@ -102,6 +107,11 @@ const dict = {
         'inv.updatedAt': 'Inventory updated at {time}',
         'inv.staleRefreshing': 'Data from {time} · refreshing...',
         'inv.downloading': 'Downloading inventory from sources...',
+        'csv.export': 'Export CSV',
+        'csv.title': 'Save the rows on screen, with filters and sorting, to a CSV file',
+        'csv.none': 'No results to export: run a search first.',
+        'csv.doneTitle': 'Export completed',
+        'csv.done': '{n} rows exported to:\n{file}',
 
         'col.name': 'Name', 'col.ip': 'IP', 'col.source': 'Source', 'col.cluster': 'Cluster',
         'col.host': 'Host', 'col.state': 'State', 'col.os': 'Operating system', 'col.cpu': 'vCPU',

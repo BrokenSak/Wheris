@@ -62,6 +62,8 @@ var messages = map[string][2]string{
 	"msg.pwdRejected": {"I vCenter rifiutano la password di %s: probabilmente è scaduta o è stata cambiata.\n\nPer non bloccare l'account, Wheris ha sospeso le scansioni con questa utenza.\n\nVuoi aggiornare la password adesso?", "Your vCenters reject the password of %s: it has probably expired or been changed.\n\nTo avoid locking the account, Wheris has paused scans with this user.\n\nDo you want to update the password now?"},
 	"msg.updated":     {"Wheris è stato aggiornato alla versione %s.", "Wheris has been updated to version %s."},
 
+	"dlg.exportTitle": {"Esporta i risultati in CSV", "Export results to CSV"},
+
 	// errori in tabella / Configurazione
 	"err.rowPrefix":   {"ERRORE ", "ERROR "},
 	"err.noPassword":  {"Nessuna password salvata per %s", "No password saved for %s"},

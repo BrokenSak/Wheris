@@ -14,6 +14,10 @@ export function CheckForUpdates() {
   return window['go']['main']['App']['CheckForUpdates']();
 }
 
+export function ExportCSV(arg1, arg2) {
+  return window['go']['main']['App']['ExportCSV'](arg1, arg2);
+}
+
 export function GetAutostart() {
   return window['go']['main']['App']['GetAutostart']();
 }

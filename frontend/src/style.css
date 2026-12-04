@@ -343,6 +343,7 @@ tbody tr.error-row td { color: var(--err); }
 }
 .refresh-btn:hover:not(:disabled) { color: var(--text); border-color: var(--accent); }
 .refresh-btn:disabled { opacity: .6; cursor: default; }
+.export-btn { margin-left: auto; }
 .refresh-icon { display: inline-block; font-size: 14px; line-height: 1; }
 .refresh-btn.spinning .refresh-icon { animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -422,7 +423,7 @@ tbody tr.error-row .src-link { color: var(--err); }
 }
 #modal h3 { font-size: 16px; }
 #modal-body { display: flex; flex-direction: column; gap: 10px; }
-#modal-body label { color: var(--text-dim); font-size: 13px; }
+#modal-body label { color: var(--text-dim); font-size: 13px; white-space: pre-line; word-break: break-all; }
 .modal-buttons { display: flex; justify-content: flex-end; gap: 8px; }
 
 /* ── Scrollbar ── */

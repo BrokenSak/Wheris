@@ -25,7 +25,7 @@
 ## Funzionalità
 
 - **Ricerca istantanea** per nome VM, IP o host su tutti i vCenter e i Prism Central. L'inventario viene caricato all'avvio, tenuto in memoria e aggiornato in background (o con **Aggiorna ora**).
-- **Una sola tabella** con cluster, host, stato, sistema operativo, vCPU, RAM, spazio allocato e datastore, con filtri e ordinamento stile Excel.
+- **Una sola tabella** con cluster, host, stato, sistema operativo, vCPU, RAM, spazio allocato e datastore, con filtri e ordinamento stile Excel, esportabile in **CSV** così come la vedi.
 - **Sorgenti cliccabili**: aprono la pagina di login del vCenter o di Prism nel browser predefinito; i vCenter 5.5 si aprono nel vSphere Client.
 - **Easy Login**: tasti globali che scrivono il nome utente, la password o il login completo (utente ⇥ password ↵) in qualunque finestra, anche RDP e console delle VM.
 - **Anche infrastrutture datate**: funziona con vCenter 5.5 e successivi (TLS 1.0–1.3, API negoziata con il server).

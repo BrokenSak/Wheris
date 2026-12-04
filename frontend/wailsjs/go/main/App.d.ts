@@ -8,6 +8,8 @@ export function CheckEndpoint(arg1:string,arg2:string,arg3:string):Promise<strin
 
 export function CheckForUpdates():Promise<main.UpdateInfo>;
 
+export function ExportCSV(arg1:Array<string>,arg2:Array<any>):Promise<string>;
+
 export function GetAutostart():Promise<string>;
 
 export function GetChromeBookmarks():Promise<Array<main.Bookmark>>;

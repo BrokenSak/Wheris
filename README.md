@@ -25,7 +25,7 @@
 ## Features
 
 - **Instant search** by VM name, IP or host across every vCenter and Prism Central. The inventory is loaded at startup, kept in memory and refreshed in the background (or with **Refresh now**).
-- **One table** with cluster, host, state, OS, vCPU, RAM, allocated space and datastore, with Excel-style filters and sorting.
+- **One table** with cluster, host, state, OS, vCPU, RAM, allocated space and datastore, with Excel-style filters and sorting, exportable to **CSV** exactly as shown.
 - **Clickable sources**: open the vCenter or Prism login page in your default browser; 5.5 vCenters open in the vSphere Client.
 - **Easy Login**: global hotkeys that type the user name, the password, or the full login (user ⇥ password ↵) into any window, RDP and VM consoles included.
 - **Legacy friendly**: works with vCenter 5.5 and later (TLS 1.0–1.3, API negotiated with the server).
